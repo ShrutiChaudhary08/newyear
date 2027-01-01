@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1436">
+<title>Happy New Year 2027 ✨</title>
+<meta name="claude:search" content="A Hindi New Year 2027 surprise page for a family. Pick your card, enter your four-digit code and a personal greeting opens. Navy and gold design with stars, confetti and optional music.">
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1436;--gold:#e8cf95;--cream:#fff6e6;--pink:#f4a9bd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans Devanagari',system-ui,sans-serif;color:var(--cream);background:radial-gradient(circle at 50% 0,#22306b,var(--navy) 55%,#070d26) fixed var(--navy);min-height:100vh;overflow-x:hidden;line-height:1.7;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0}#fx{z-index:5}
+main{position:relative;z-index:1;max-width:760px;margin:auto;padding:calc(72px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+section{display:none;animation:in .6s ease}
+section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1,h2{color:var(--gold);line-height:1.45}
+h1{font-size:clamp(1.7rem,7.5vw,2.7rem)}
+h2{font-size:clamp(1.35rem,5.8vw,2rem)}
+p{margin:12px auto;max-width:34em}
+.year{font-size:clamp(5rem,30vw,11rem);font-weight:700;line-height:1.15;background:linear-gradient(100deg,#b8934f 20%,#fff3cf 40%,#f4a9bd 55%,#b8934f 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;filter:drop-shadow(0 0 22px #e8cf9555)}
+@keyframes shine{to{background-position:-250% 0}}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button:active{transform:scale(.95)}
+.btn{background:linear-gradient(135deg,#f6e2b0,#d9b56c);color:var(--navy);border:0;border-radius:40px;padding:14px 28px;font-weight:700;font-size:1.1rem;margin-top:18px;box-shadow:0 0 24px #e8cf9566;transition:transform .15s}
+.glow{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 42px #f4a9bdaa}}
+.link{background:#ffffff12;border:1px solid #e8cf9566;border-radius:30px;padding:8px 18px;min-height:44px}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(min-width:640px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:linear-gradient(160deg,#ffffff1c,#ffffff08);border:1px solid #e8cf9577;border-radius:90px 90px 18px 18px;padding:20px 8px 14px;min-height:150px;transition:transform .15s,border-color .2s}
+.card:hover{border-color:var(--pink)}
+.card span{display:block;font-size:2rem}
+.card b{display:block;font-size:1rem;line-height:1.5;margin:4px 0}
+.card small{color:var(--pink);font-size:.85rem}
+#boxes{display:flex;justify-content:center;gap:12px;margin:18px 0 4px}
+#boxes div{width:58px;height:66px;border:2px solid #e8cf9588;border-radius:14px;font-size:2rem;display:grid;place-items:center;background:#ffffff10}
+#boxes div.f{border-color:var(--pink);box-shadow:0 0 16px #f4a9bd77}
+.shake{animation:shake .4s}
+@keyframes shake{25%,75%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+#err{color:var(--pink);min-height:3.4em;margin:6px auto}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:auto}
+#pad button{min-height:58px;border-radius:16px;border:1px solid #e8cf9555;background:#ffffff14;font-size:1.4rem}
+#pad .s{font-size:.95rem}
+.letter{margin:16px auto;max-width:560px;background:var(--cream);color:#1c2450;border-radius:20px;padding:24px 20px;border:3px double #b8934f;outline:6px solid #e8cf9533;box-shadow:0 0 45px #e8cf9566;font-size:1.13rem;line-height:1.95}
+.letter i{font-style:normal;opacity:0;animation:w .5s forwards}
+@keyframes w{to{opacity:1}}
+#who{font-size:1.5rem;color:var(--pink);font-weight:700}
+#music{position:fixed;z-index:6;top:calc(10px + env(safe-area-inset-top));right:10px;display:flex;gap:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}.letter i{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<nav id="music" aria-label="Music">
+<button class="link" id="play">▶ Music</button>
+<button class="link" id="mute" aria-label="Mute">🔊</button>
+</nav>
+<main>
+<section id="home" class="on">
+<div class="year" aria-hidden="true">2027</div>
+<h1>स्वागत है मेरे प्यारे परिवार ❤️</h1>
+<p>एक नया साल, नई उम्मीदें, नई खुशियाँ और आप सभी के लिए कुछ छोटी-छोटी बातें...</p>
+<h2>Happy New Year 2027 ✨</h2>
+<p>इस बार नए साल पर आपके लिए एक छोटा सा सरप्राइज़ है।</p>
+<button class="btn glow" id="open">अपना सरप्राइज़ खोलें ❤️</button>
+</section>
+
+<section id="family">
+<button class="link" data-go="home">← पीछे</button>
+<h2>किसके लिए है ये खास सरप्राइज़? ❤️</h2>
+<p>अपना नाम चुनिए और अपना छोटा सा सरप्राइज़ खोलिए।</p>
+<div id="grid"></div>
+</section>
+
+<section id="pin">
+<button class="link" data-go="family">← परिवार की सूची</button>
+<h2 id="pname"></h2>
+<p>आपके लिए एक छोटा सा सीक्रेट मैसेज है! ❤️<br>अपना 4-digit secret code डालिए।</p>
+<div id="boxes" aria-label="PIN"><div></div><div></div><div></div><div></div></div>
+<p id="err" role="alert"></p>
+<div id="pad"></div>
+</section>
+
+<section id="wish">
+<h2>ये छोटा सा मैसेज सिर्फ आपके लिए है ❤️</h2>
+<p id="who"></p>
+<div class="letter" id="msg"></div>
+<p>ढेर सारा प्यार ❤️<br>– आपकी अपनी</p>
+<button class="btn" data-go="family">वापस परिवार के पास जाएँ</button>
+</section>
+</main>
+<script>
+const F=[["Pradeep Kumar (Papa)","👨‍👧","XIZOls2C/rsPIwG557QTWw==","b/6AjdfFsWg9Deev","SLAvSzCGFtI8ZVyHKoLZeNQUcXwy1oN5DGfvkiFz9mjxO47EIvBNQusU6+7AewQeNeye9KgmkI28RGlRGvlKPPPLXUUDoGAoo1Cf34vOxP9Tnr5no8VcOw/kc3aOTY74d3U0kwT/UYkOLPKfsD5h/WvUgTwqUTjGdGOi9JYre6MQCjbPap/qDZPIXDEBoe0WvEmCqQrHmYcrYqSxiPWt73rrc/nlVTUWHFrfJNg6JKJtbc1r8g1v2HiPS459UKQm07zlqmxffw8AhkeqgIghSwZLyU1Yn1cA5FLvEKEi6lqe6S2zR0HJ/xDVs0djC7bVZeqa6xNR+kyVJfFpYH3v0Tn11Py92V0C+ZsjI9FdW4ZIQM9I1SLj9H5QvtUJ6mzVQVeoFxN2JbCKkKJzMV9wcmcvDQBegrw/qyIlrNHTd+iQ3G3Fbbu64R0q/4U7XBA9tXIkEHD+Jjo5zGfhqbPf5ia8qwCVBPc1wFeyH/8UCHPEQ08xeQ7vT/B7AJ9xjCc32Xr2osB+qAQ6h2O5bvXJTI7Aydf1lzn4uapRybsHiUtMr8WfcBKa+jpVhnSXC8VBiklBkQ3hK7cTGt+JC60OmqWTLRxQFw=="],["Mummy","🌷","YDWQT850JpfS1D3bWkG2nA==","WLWWErhgyTgv4hkF","hMiV8SSwkvX77Bx3MRZAAVGfZVzx5M7cLJkUNFdcfvzCfLRYCAw6BEv9k5BHIvwQJKiIj4lp5wxaQr+oHCKnWne6qB7zwY+tTssRoyP3XTkJrg4ATrO+rW8sBqSs1rvxcpV5kzO0NjrjvJHiagYlTWvxNk5+C3TeNbCn6qFUGKXIvzIE7o9lnfgswVNz8rdxLLprofxRa+rMgsLs3M+VSIjpWIoM6X3ORfZtqufCttVs0qen6LomTlrkIlLX6zDFUSZumAFfD+80EaiOs6YTZiGwd50vKy1c5ZjgLVDQJmJTLeSVcLXP3YLTCZhP76AvcHkc/8811qv1wN3d6+d5s/caxJt5ACiKo/vW8otQCFbeRe061dRFscq4bybvsprXJaoOq+vPSIqeQcON8QUcRGkpvjpyPUImVwvzL7qkjKfnlCq2kk3nTU45D+H9z9iYPca7B9ZZYhvjbXdYL+GYpQxPwk8ZTqRhjgHy"],["Lucky Mama","😎","mVY7Uo0QISW1iULvCarRpQ==","PwJLdJ/lA1+2Cirp","aVjNwvM+z+ZAdSm3CK6YZzydPfxR+2js3AQaZxzlCLrXjCnrjuyIt+0TmhVb269qCNVIOaw+dEoOcf62czIz6kEWB5AN2tv6wl3gajIqNfvh1YMYPkWxQ4medz26kTtK3cD32VpNXUFXzZo7YC5ugPXIozCxHpZU0DdS2WCJBGDibkBD5+pIK1hmB6EerO14iqLk/Ckza6rd6GJvlWHJ1oRVSlnxdvYWYwyi7OwzTbPPT4otY+kGPqMzOXtZODtu7J1vLNXj/x1ervV4R+rqe1sCa0cNoXPKGT3Vzo8xe1NsbdMBTrEgjr2n1KqTTRzFa7/tRE1MvnDAqN3/hzsDRVfs16eogOdWRAvpCpfMlB+1l7vHWIahdqCAQq3TOO4acYyQ5s6KK5yGR00UVS1T7YYbkGq4Fufp+agDH+MiaSG0s0p5P7obRgP5qIsjZzGel5mN88qaY4aGSf5B1506q5HVteU5856zFH0bryk9rubFBiSZNBHUJVMFfXI2gwbwa9rLYsBeJjitwRHQ4og3dCJAsPzHfg=="],["Deepali Mosi","🌸","YAifThLaPSRhuCikrWHvyA==","jnzQm4P+Jii2BpOZ","ALpd5Lwvf1Sr9OPdeT5B13uk3v/V4OVfqEcOggveK1oIKEH7c25yaFCzU+fdfH1flfPvHo0owKSnljkk0cLXHhPuLTMDGYClDKh4AcpP9kInxVqNLvCZYGy1zKJuTkdQuMTOaIqd9NrgV8dcU12A7mTR01Tp/TD7XWBPZeUdVmP6yy8H1vL4a3VVBW2EXLpbrmM7ppBzFAHNTP8tXj4C/IcocHxKW/llWYFptDxu+Ap06HslYcBiOEZHI3F9jiqlxput5ZfNzJt0I205pSLGMQmTIyCbqQx2C63T03yyXtVM6ya5Gk6xDy2ae6s4LnZqduUxMeQp5SsuI1/M8Zh1ja1Cl8PyR7/IjNEPg0OCJ+Jvd5hbOgQiaasc0coe6R2bmEVTtGmtkXklImubNJHHyPCCvjKHH3FHpnkAKjRIO5jG2qjUsgRu+4RcqyqR1oIk1yEYqM61+JL6YT4I4+7AKMSBAJMRWD/BOhvBVhGtvvcjGommxnixcowKhFmr97scpEPrNVovp2NbDnh4CJKu90wdiwJ9NvFM2AbomfOMy+F0Egc6XU9ytPsourE7P4Szix9Dnw=="],["Rinki Mosi","🦋","5JX71VUKwQYE54V2EKAf0A==","1o+XZ/LnHceQg5PV","Ghj4efBL9MSX6DYUGJE4pBplEtUhPtWB3npfnMfgt7y0VyIguvjBIGreMFtagZghLCHtXzM04BqbSmpFRpNyH2VGq6VWhnba1B71BgEviWmhLyVy4I/CO5OckLwz1/hCDXpU6l4ISt40YhGgy0i2BwKwPT3RVRDoylXlAfRvcndICacWticBeIWTpKTwgODXz5eH5mSmrwZ35699fj8p6eHWBFsg1c0+6f2vmeYgXuKgt0Yfw8HHHgwbB41Y8mWqrTHDzwl+JIeN3o3wqTj9UieHgt94aCprgEYO/Eep2ZNKBH6DAyZcB0JKkNgnJXgh3ZST/NWiyhT5UEef7qI4z6yLjFq54xc/nMjqh7+sk+7P13dQNnTLjtZxioWiURVVjSSY7xYadOoXbRSssmrPn1/XtGiyVWIpbSDsW8070O5oDO5AKPGdiu0fQ+Llbj1jek1cBLEmOibnMsiSmpCzZG/mzFIldU0EJM2Xbs4Xhjl8ZS2mZnN6qb/4KPT7C/zK/RxiNZZFeD7aY3tH+O0WeADKn2RZCytQ58drxR+y1njJSyntnvI4pPQ="],["Mukesh Mosaji","🌟","uT0BMTQ3u73N55YM6FtGpg==","j691votUelwLRhIH","LGiUvIYiIVRwzjQL2gKVhwZa/BSgdkC60DMCSBSSlpQQuNX/iC6sRoWdx788U1Hy+2qrPDDX4vb0POEmYzxCzyFYmTkhN5zkep8V/F/F7wnDqp59G3YdUY368TGwwYIoM9ZbpaN2rSomacuO9M9aZEX3yCKq/zHGgW/Q7W891EwQwdluNS+cgi8meeDx81CAs1N+2KkupFuP+WJdesFSlQYG9kMWlymXSATkVSp93pDOKtex8lZ8muRZUS/iL84yAYHi3L6IoeQovEXg4NZDLydB1I+OIQvNLsQcRttkq3R0iepUNPOP1Py/LTlS+ChbJiCglXs7chp1+kxw5FsVdarb4cJ9nBkNYPsEjgbRdmq2RVOhc6+e7bUhX5S++s7XVEupvxrR/ce0castN6Aslvy0qyMvijgtrH+WCLnWwM2bprORqa7ItidhpNuXhXW6d9oHujNZu90inllFl7cqHI9xIFKlsFpiCKkjt2xbs6ntCoKNbNXKi+F+y2vMvPFHH+ISE/ehl0KMz9suRfpgPpIpsSl/4f09WhQiYsBlrPKmbRV2D2ATwFwnRsaDGfMxe27IDPX8k1Jpc1P+ygJDYcYkPn71JWd3TOsgv+y2Mav6aiaQtkDOgUxaH3H80h8vrIrEiKtZCpD3JtQBrgRP+x/n3KYDok+VvIClwRiiovSpMTRq2WWr7ibEWDXHq0zQPvXHENWA5EFq85DJKhup"],["Gaman Mosaji","🍀","38kCZGPCH2YkpDOD3YLspA==","9Z51g/lKksISGKXI","gYmRfQvQ5qXsdmhj8cMs5t/IpcgFUbM48J41Tqhp4Ph2Hb7U0iHhBF+9bZoLOY5qLGguJxkqHYoCXm+P3T4HC7XBuVJpOI9igTx8ynMgJVmw3ypyaFe13LsfNlIScn7BXXXZ5Gj8wiiAgPW0MiGT83EqbufIEGCnYJReL9fSa0lrqfSm5XkT+fj6cKttHAJdwQR5/4c6/19CLXnLCpZN0MoiFXrfyzkpHT5pIwHfwgcgptuM3hJrGrs3Oatdc913vwe6c2+IkxqpD/ifHH9NVm8K4J4ryCjcVVnGZIlkJLffohtXcr3FqWAfNoGYtSXIh8FHAg8uECMcdblqgnvtzTFGVFCMJzjbQQv48pB+jMQaXjyWpRsSth2KB+a4Q/6G6h1QbHdRp2PnrB/fBWf+uhjs3ywCMFb4RU6sl0idYu1ZHnFq+bZ3MlbRmm4Rvejpt8uK91w+r1AeJUetLrFD/vb731FWZ+PziVL4vrT1GLnrxzK3kWGY+zSzqa0k6zv8NfI4c9U5GWAgsZDjOhvXGgm/Mp0Mw3Z4BGii8jZcRE2AL119gpFdBKXdZDDNrNZQJMuc2w5wxG390dRxzBtuTjiqtIYl1N0bFurvs78ECPCBm0W9aoXJabjkXaAyeI2SxjaJFaJxvwakyQF31N4izS5p2pzy93Q8Qw38ToDlw3M="],["Abhijeet Bhaiya","💍","N/eiVAgtNJjGnU2YEDFK6g==","X4WpoaslWnZuY20u","PJTFCiyR+/0dC21OA5vG4pu4LMNMVNVLfuqOT6O/ZnAN+5tw/B2WTbdSIZzXfrFCt7oR//JoyEMPNaXemyYPCCeGUU9TPFwp4NGZYcWMd3GJ1QVshRteUjA8v6J7ZehaaIpHBAs98KvEuiJayusR3zUDTS38LKyBulyHY/l6d9kIH1s8cGNzoxOfArH/xR7Kt8zk/YtaVWXtkxpyUHnRJ1NCxKNR3nZ/TMngnJoEI/PVkpyzsby04b+nSyEtGC/OjlE63C0jDEdnBZD7IFKn1j28ojdgdxIkTNOVjl32la40tIvlzgyMZJxeujnaJY1SvhhDt+7PpsEJ8huMeFAtQaPUb8E20bs+DNZcue/DoyK7tI6BHNZYHjyFaGQI8uXTwFCtOUBaAAid+Sx5RiJnfRd06/g9z4Y/IcQhfFJqTATrE23xSSkZGMEbuF28nGR5YNEGWN2vMZk8vaC30YApn1oGN4ZUi+Ghix3tpILqO8xLC6oW34re2rLJj0z6F9QJm3XmNvqKMnkSrHrjJI3PLEznvl43R4vCJuP23Xpmg/FHg5dCoEcOOj9iV3uFSLVDpeVqGqhDKIGMGVZunEOeHqiPsEgMX2rYXye+VZVApRk65R8mgfXIeVkDTRKb7wLjmUojqYdBJMQKQq64K2fTv48Qy+Rf6nGLtnuKOs4vdrJb+BZtQc23HMvIic54uH+cZtsmBhPVmZJxTFvma0XWQqWY+frc635cKv6bmO+DaGG9AjSU3Ybsi9LiKMKw9jdBhdfQLGDMffBWxgkQWleJxxhqOjTgG1IwPBGCqgZPv1anl4EVTPiqisEB5ZcbTU2yQF5hQ6Lnq4oaL4nkbR6inbwV"],["Nisha Mosi","🌺","ztPavHmbqBzYICYArkdi7g==","gpUQKBd+UYipcI2N","sEsYjLoWUwFu7DZmQ47OOz7Qvl9lxmolC+tOfzZpZA3GlyMDAL5qtOtrbKxRl3lL7dwbSSN3KjLgU3bXEjGslsv4ncr5RmVJ/STAb3lZjz2KhPGIdG2a1wM1nvZGrllqDYb0ARjjmRT4MJUd4mztHlJnitAoRWalzw7WTeQry2hv7Pr2d5aGE+Iqyd5JGlnvtiH6U587layFkJkri4CrrGLPXVRtgX7wS6tT60VKKw7OCyAViSH7Ra9L0jwubwX6WLUp0bdl+LLxBXK8lhPhABXBvkRQxG7BbsNCt6g3CoyicfUNv9Ur5AQjpyXludAAClYRG/T6z6y1KQ03F83HKfGbha767u/PRI/ZFkJgTOzPID8CqcyV3dojI2aibiRB+WpD/+zmfRbcnlM3dvkGzKB4oj2lqJMEVCo/WjS/+9EtZ+wRhd8eMN5/7e3FEJqdmkLwaR7/7GsHfmqE/RjGvPLqSY3dAGU9M5IKuSE4bdRO6xHdWmXh2PI7SPN5Db+q7YUyH4PcxgzllSlYweCeBcb7pGOHTe97v1+7t4lDp43o2/lK068Ns32tBpXHpnOAP0CcqB7RLWumghM="],["Pooja Mosi","🪔","v8+bqLO10/JShU7E7bjSKw==","GTH3u/IvkvcjRPzu","mnEBhkqId+PZvURcp1/OOSEKS98VT7Y4/Lu6nfKt+pU0Ud+f/ozVULrj7J89nOpOjp0dyKcstTh6/PY/qMFUQt3ziQnqJAXUzDeOU9Li+m9GpzvddALjaO1SZTgxZPKkKi4dh9xKlzg0KWrhNQAOTnReESEDwQFH5wj9X/dahg5tJZuBtwIpRVBUMigESfxQoVncOjxapl72KaF0iFN7t8V9dJVq3S9atq/l8D5MVkncJpWdK8OUxvSTZvGdpkli2F1AHXRKWO3vBAMGgLkKbSmKqDQ8UfQGY+bzB0OTbDE6czzfftJTG4oR2RGidyR6i8T1+ykzxTwPZU4RrQRwEqPAfGOiW7CEv2Qh+ymW0jWPhhW0RzecIUQqXxxe5r1VMomQF1rFUrxNxnXykZOmhl3XJL35JHGfuP/di8eNYVZRfnJ0EQBZPCxgKw0IWRfQqsKtPQNeSecuTPjh0ovTu1zIvbpbj1CszSBwm4Sa80weKcrzqyFyC/GRHzmIS36uvRaqkq/Y766g9YXw/rN3VCRRb3naK54wf3SZTgcL2VZosVXNK4BdXe8q+WTAWWcF4iTpb4lc9fXI808="],["Shashi Mosi","🌼","Xjiol3YCFXRDdRiHhdBuew==","Nn3c94kaSGHZd5uA","h9YsqqMPJY6y3rmj6a6xGrvfEhG3VLX/zIyDSyt5JuM47xuiVv+BQU7erOwbXlmXm5b1Fs/AcQWTfoITqqNpD2s2oMB2XBZbcEWQvvJqRdPZ8DUitdWNyyqR0Mf9cs6JKGp+0qVVm8AWq9RYhoipERe8pz/17Ei5gxppMgwW48xPfGUthQ/S5byTcS8OiZR9NU+BVWP+iH8qklcIskxcW/JH6ZHsWHQ6JX/vDKyAhS+zXtHurCYOHML+PX/PF39LOPxynZvJT1XBKXTVHBk4PxgWXRQkqPLjfA7tgV8MbJADTtucyZBpdjtXbL7o4a+wYFkNBTJK8C6vPvEqPLf2dIwWpkZifNz/POlffxCA4N3tgzjWpNZRf6iujUenc5VIlPK+0uutJqlJqSMyRW5YleCaMJQo0YWu6xBy2XM5XR2OTjHuaJ1R6aQd3KtKtmsVqekjZsYMcBdGvqiCyW5NTVBhbQGuBAvTI/3R0yOhNmIT75J4E57kz/FSCZUOh2Q0vrWTo7jtfwz93t3GnL9XPgzZMYfxUngzylPOSu18WqTlTkyvw9sJ9VfFs08O1/Vag8uW+EiEY4nVgVU="],["Rajendra Mosaji","✨","+eDcFYSRHp52idr75fgcsA==","rGI9yhrH6Ym1ygxb","v0uiIngRNxfwqkosRzmkztBOp1EheA0cmIdU2Q40S6+2p6WzOeb00SmzL+DlnKkpyHz5DnD/XoHn6CzUlzrNCfHk1uxXmVMbLCxHTl3Wr7rXohVOl6S9RjL7q4OXvP0t495POty4TmoLromqBvZAO9VVP2riDMg6Qyby5CPUuLfysuHxClHcu+tL6DrhVLEKpFVP9z/FZh5Qy/2PWJdipvWMFHTZtB/P0E+gq3/kIsHwFvu/sUqSCIYT11kbZYnIsarixlJX88saUzjnQIBphyqCSgMju4OM4M4oDHPejhbL3BxRUTGThzXS6j8CikSi4sTpmiwTWHHkfhuX/TDrdZgZOOoosLCCP3BGpJQp8LcVvQ0suv2RyHfpP+qMmkkxmQkrWq/daBprWoc/YZbJIz1aJ7ICe3wJB2aZzR7BaZUt9RCguqjftw2Y7X3FPJNWaP3JjHuNs9/x7jat3+GbD195pvZBqeI9t7pDHyH9ALHugxrK/cIA+K8uhdsIhq7XbYtHAoNsC39oMGRJIaZqAGgtl4Miqx1ZO3s1pEZ+sNhKj7SjAnKoHkz9r/tVZchChg9JAtXqx/uhMgM="],["Vishal Mosaji","🌻","rJLddxhIU9YR3ywt58Az3w==","C2I1hF8JF9W+zFUj","SiF6C8bmCZbAo69WesIqZ7P2XgN+Q1829w4icpvjT83jg1DDkGKwpTTtIC3RP1s7PE2fu+7jnL6tqxAXErlvQzIFOoQIzV8KgJa0HT4jtLr5yaoa0CkxJZUy5ds3lMn9jR7kgqQVeIAjhB+/jA0BHQEIAaXjespMGbMqJ7OhAOwEXJ7gKOpimxKpDMzbasHxKh9WQphVzu9K8KRlpu7KkZAfZQz6hv/btOHc8jrRP+rGyqmhn/WVS5u1ID79DCPG+s3drh/dHo1ai7yKEjFiyFqYbGijPNqtc1vJm4HH1h1uOuua1UWkQCebzKawvgS8ulDVk227vd4hsqkLyd8F48ZBGckBuY5HpuFWThmeyA74AZWiLNujIOp/k1qh70OYAOeU2Qr4Ut2BtFA77CS5msVE5NChXgZoYXU0ANf/TZHhBjQqqRLx9sbexr/wDHUM4oOI/yeCjWzAYr9eC8FW2raE76o="]];
+
+const $=s=>document.querySelector(s), R=Math.random;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let cur=null,code="",timer=0;
+
+function show(id,push=true){
+  clearTimeout(timer);code="";paint();$("#err").textContent="";
+  if(id!=="wish")$("#msg").textContent="";
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
+  if(push)history.pushState({s:id},"");
+  scrollTo(0,0);
+}
+history.replaceState({s:"home"},"");
+addEventListener("popstate",e=>show(e.state&&e.state.s==="home"?"home":"family",false));
+$("#open").onclick=()=>show("family");
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+F.forEach((p,i)=>{
+  const b=document.createElement("button");b.className="card";
+  b.innerHTML=`<span>${p[1]}</span><b>${p[0]}</b><small>💌 संदेश आपका इंतज़ार कर रहा है</small>`;
+  b.onclick=()=>{cur=i;$("#pname").textContent=p[1]+" "+p[0];show("pin")};
+  $("#grid").append(b);
+});
+
+function paint(){[...$("#boxes").children].forEach((d,i)=>{d.textContent=i<code.length?"●":"";d.className=i<code.length?"f":""})}
+function key(k){
+  if(!$("#pin").classList.contains("on")||code.length===4&&/\d/.test(k))return;
+  if(k==="⌫")code=code.slice(0,-1);else if(k==="Clear")code="";else code+=k;
+  $("#err").textContent="";paint();
+  if(code.length===4)timer=setTimeout(check,250);
+  else clearTimeout(timer);
+}
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unlock(p,pin){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:bytes(p[2]),iterations:600000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(p[3])},k,bytes(p[4])));
+}
+async function check(){
+  const p=F[cur],pin=code;
+  if(!window.crypto||!crypto.subtle){$("#err").textContent="कृपया यह लिंक Chrome या Safari में खोलिए।";return}
+  $("#err").textContent="खुल रहा है... ✨";
+  let text=null;
+  try{text=await unlock(p,pin)}catch(e){}
+  if(code!==pin||F[cur]!==p||!$("#pin").classList.contains("on"))return;
+  if(text===null){
+    $("#err").textContent="अरे! गलत कोड है। एक बार फिर कोशिश कीजिए। ❤️";
+    code="";paint();
+    const x=$("#boxes");x.classList.remove("shake");void x.offsetWidth;x.classList.add("shake");
+    return;
+  }
+  show("wish");
+  $("#who").textContent=p[0];
+  text.split(" ").forEach((w,i)=>{
+    const e=document.createElement("i");e.textContent=w;
+    e.style.animationDelay=(.4+i*.09)+"s";$("#msg").append(e," ");
+  });
+  confetti();
+}
+["1","2","3","4","5","6","7","8","9","Clear","0","⌫"].forEach(k=>{
+  const b=document.createElement("button");b.textContent=k;b.onclick=()=>key(k);
+  if(k==="Clear")b.className="s";
+  if(k==="⌫")b.setAttribute("aria-label","Backspace");
+  $("#pad").append(b);
+});
+addEventListener("keydown",e=>{if(/^\d$/.test(e.key))key(e.key);else if(e.key==="Backspace")key("⌫");else if(e.key==="Escape")key("Clear")});
+
+const bg=$("#bg").getContext("2d"),fx=$("#fx").getContext("2d");
+let W,H,bits=[];
+function size(){
+  W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,2);
+  for(const c of [bg,fx]){c.canvas.width=W*d;c.canvas.height=H*d;c.setTransform(d,0,0,d,0,0)}
+}
+size();addEventListener("resize",size);
+const stars=Array.from({length:60},()=>[R(),R(),R()*1.4+.4,R()*6]);
+const dust=Array.from({length:22},(_,i)=>[R(),R(),R()*.5+.3,i%5===0]);
+function add(x,y,vx,vy,c,life,g){bits.push({x,y,vx,vy,c,life,g})}
+const cols=["#e8cf95","#f4a9bd","#fff6e6","#8fb8ff"];
+function confetti(){
+  if(calm)return;
+  for(let i=0;i<130;i++)add(R()*W,-R()*H*.4,R()*2-1,R()*2+1.5,cols[i%4],220,.02);
+}
+function firework(){
+  const x=W*(.1+R()*.8),y=H*(.08+R()*.25),c=cols[R()*4|0];
+  for(let i=0;i<30;i++){const a=i/30*6.283,s=1+R()*1.6;add(x,y,Math.cos(a)*s,Math.sin(a)*s,c,60,.025)}
+}
+setInterval(()=>{if(!calm&&!document.hidden&&$("#home").classList.contains("on"))firework()},1700);
+function draw(t){
+  bg.clearRect(0,0,W,H);fx.clearRect(0,0,W,H);
+  bg.fillStyle="#fff";
+  for(const [x,y,r,o] of stars){bg.globalAlpha=.35+.35*Math.sin(t/700+o);bg.beginPath();bg.arc(x*W,y*H,r,0,7);bg.fill()}
+  for(const d of dust){
+    if(!calm){d[1]-=d[2]/900;if(d[1]<-.05){d[1]=1.05;d[0]=R()}}
+    bg.globalAlpha=.5;bg.fillStyle=d[3]?"#f4a9bd":"#e8cf95";
+    if(d[3]){bg.font="16px serif";bg.fillText("♥",d[0]*W,d[1]*H)}
+    else{bg.beginPath();bg.arc(d[0]*W,d[1]*H,2,0,7);bg.fill()}
+  }
+  bg.globalAlpha=1;
+  bits=bits.filter(p=>--p.life>0&&p.y<H+20);
+  for(const p of bits){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;fx.globalAlpha=Math.min(1,p.life/40);fx.fillStyle=p.c;fx.fillRect(p.x,p.y,4,p.g<.022?8:4)}
+  fx.globalAlpha=1;
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+// soft original melody, made in the browser, so no audio file is needed
+let ac,gain,loop,step=0,playing=false,muted=false;
+const tune=[523,659,784,880,784,659,587,0,440,523,659,784,659,587,523,0];
+function note(){
+  const f=tune[step++%tune.length];if(!f)return;
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+1.3);
+  o.connect(g);g.connect(gain);o.start(t);o.stop(t+1.4);
+}
+$("#play").onclick=()=>{
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  if(!ac){ac=new A();gain=ac.createGain();gain.connect(ac.destination);gain.gain.value=muted?0:1}
+  playing=!playing;clearInterval(loop);
+  if(playing){ac.resume();note();loop=setInterval(note,520)}
+  $("#play").textContent=playing?"⏸ Pause":"▶ Music";
+};
+$("#mute").onclick=()=>{
+  muted=!muted;if(gain)gain.gain.value=muted?0:1;
+  $("#mute").textContent=muted?"🔇":"🔊";$("#mute").setAttribute("aria-label",muted?"Unmute":"Mute");
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)$("#play").click()});
+</script>
+</body>
+</html>
